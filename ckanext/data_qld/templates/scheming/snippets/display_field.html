@@ -18,7 +18,7 @@
 
 
 {%- if (field.field_name in data or field.field_name|title in data)
-    or field.field_name in ["default_data_schema", "schema", "align_default_schema"] -%}
+    or field.field_name in ["default_data_schema", "schema", "align_default_schema", "validation_options"] -%}
   {%- snippet display_snippet,
     field=field,
     data=data,
