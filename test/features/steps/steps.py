@@ -507,6 +507,7 @@ def test_package_patch(context, package_id):
         And I press "API Tokens"
         And I fill in "name" with "Patch dataset"
         And I press "Create API Token"
+        Then I should see "API Token created" within 2 seconds
     """)
     api_token = context.browser.find_by_xpath("//*[contains(string(), 'API Token created')]/code").first.text
     meta_tags = context.browser.find_by_tag("meta")
