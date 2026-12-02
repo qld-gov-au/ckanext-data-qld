@@ -25,7 +25,6 @@
     {% if options %}
       <h3>{{ _('Options') }}</h3>
       <form action="">
-        {{ h.csrf_input() if 'csrf_input' in h }}
         {% for key, value in options.items() %}
           {% if key in options_html %}
             {{ options_html[key]|safe }}
