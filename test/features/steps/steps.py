@@ -501,25 +501,30 @@ def test_download_element(context, expression):
 
 @then(u'I should be able to patch dataset "{package_id}" via the API')
 def test_package_patch(context, package_id):
-    # retrieve CSRF token from any page that could include it
-    url = context.base_url + 'user/login'
-    response = requests.post(url, cookies=context.browser.cookies.all())
-    meta_tags = META_TAG_RE.findall(response.text)
+    # Retrieve API and CSRF tokens
+    context.execute_steps("""
+        When I press the element with xpath "//a[contains(@href, '/user/')]/span[contains(@class, 'username')]"
+        And I press "API Tokens"
+        And I fill in "name" with "Patch dataset"
+        And I press "Create API Token"
+    """)
+    api_token = context.browser.find_by_xpath("//*[contains(string(), 'API Token created')]/code").first.text
+    meta_tags = context.browser.find_by_tag("meta")
     token_name = '_csrf_token'
-    token_value = None
+    csrf_token_value = None
     for tag in meta_tags:
-        if tag[0] == 'csrf_field_name':
+        if tag['name'] == 'csrf_field_name':
             token_name = tag[1]
             break
     for tag in meta_tags:
-        if tag[0] == token_name:
-            token_value = tag[1]
+        if tag['name'] == token_name:
+            csrf_token_value = tag['property']
             break
-    headers = {}
-    if token_value:
-        headers['X-CSRFToken'] = token_value
+    headers = {'Authorization', api_token}
+    if csrf_token_value:
+        headers['X-CSRFToken'] = csrf_token_value
     url = context.base_url + 'api/action/package_patch'
-    response = requests.post(url, json={'id': package_id}, headers=headers, cookies=context.browser.cookies.all())
+    response = requests.post(url, json={'id': package_id}, headers=headers)
     print("Response from endpoint {} is: {}, {}".format(url, response, response.text))
     assert response.status_code == 200, "Unexpected API status code: {}".format(response.status_code)
     assert '"success": true' in response.text, "API response did not report success: {}".format(response.text)
