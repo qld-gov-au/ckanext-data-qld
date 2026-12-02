@@ -521,8 +521,8 @@ def test_package_patch(context, package_id):
     url = context.base_url + 'api/action/package_patch'
     response = requests.post(url, json={'id': package_id}, headers=headers, cookies=context.browser.cookies.all())
     print("Response from endpoint {} is: {}, {}".format(url, response, response.text))
-    assert response.status_code == 200
-    assert '"success": true' in response.text
+    assert response.status_code == 200, "Unexpected API status code: {}".format(response.status_code)
+    assert '"success": true' in response.text, "API response did not report success: {}".format(response.text)
 
 
 # Parse a "key=value::key2=value2" parameter string and return an iterator of (key, value) pairs.
