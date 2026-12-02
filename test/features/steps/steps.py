@@ -25,7 +25,6 @@ if not hasattr(forms, 'fill_in_elem_by_name'):
 
 URL_RE = re.compile(r'http[s]?://[-\w.]+(?::\d+)?(?:/[-\w./%+]+)?(?:[?][-\w@.&+:!*(),/])?', re.I | re.S | re.U)
 SINGLE_QUOTE_RE = re.compile(r"(^|[^\\])'")
-META_TAG_RE = re.compile(r'<meta name="(^")" content="(^")" ?/>')
 
 dataset_default_schema = """
     {"fields": [
@@ -521,7 +520,7 @@ def test_package_patch(context, package_id):
         if tag['name'] == token_name:
             csrf_token_value = tag['property']
             break
-    headers = {'Authorization', api_token}
+    headers = {'Authorization': api_token}
     if csrf_token_value:
         headers['X-CSRFToken'] = csrf_token_value
     url = context.base_url + 'api/action/package_patch'
