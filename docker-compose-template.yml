@@ -106,3 +106,4 @@ volumes:
 networks:
   amazeeio-network:
     external: true
+  default:
