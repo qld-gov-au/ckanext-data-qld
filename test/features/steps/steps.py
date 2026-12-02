@@ -515,7 +515,7 @@ def test_package_patch(context, package_id):
     csrf_token_value = None
     for tag in meta_tags:
         if tag['name'] == 'csrf_field_name':
-            token_name = tag[1]
+            token_name = tag['property']
             break
     for tag in meta_tags:
         if tag['name'] == token_name:
