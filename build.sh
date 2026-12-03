@@ -65,8 +65,8 @@ build () {
     title "Building project"
     configure_docker
     pre_flight
-    clean
     build_network
+    clean
     up --build --force-recreate
     title "Build complete"
     info
