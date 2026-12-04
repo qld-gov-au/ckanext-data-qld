@@ -500,11 +500,34 @@ def test_download_element(context, expression):
 
 @then(u'I should be able to patch dataset "{package_id}" via the API')
 def test_package_patch(context, package_id):
+    # Retrieve API and CSRF tokens
+    context.execute_steps("""
+        When I press the element with xpath "//a[contains(@href, '/user/')]/span[contains(@class, 'username')]"
+        And I press "API Tokens"
+        And I fill in "name" with "Patch dataset"
+        And I press "Create API Token"
+        Then I should see "API Token created" within 2 seconds
+    """)
+    api_token = context.browser.find_by_xpath("//*[contains(string(), 'API Token created')]/code").first.text
+    meta_tags = context.browser.find_by_tag("meta")
+    token_name = '_csrf_token'
+    csrf_token_value = None
+    for tag in meta_tags:
+        if tag['name'] == 'csrf_field_name':
+            token_name = tag['property']
+            break
+    for tag in meta_tags:
+        if tag['name'] == token_name:
+            csrf_token_value = tag['property']
+            break
+    headers = {'Authorization': api_token}
+    if csrf_token_value:
+        headers['X-CSRFToken'] = csrf_token_value
     url = context.base_url + 'api/action/package_patch'
-    response = requests.post(url, json={'id': package_id}, cookies=context.browser.cookies.all())
+    response = requests.post(url, json={'id': package_id}, headers=headers)
     print("Response from endpoint {} is: {}, {}".format(url, response, response.text))
-    assert response.status_code == 200
-    assert '"success": true' in response.text
+    assert response.status_code == 200, "Unexpected API status code: {}".format(response.status_code)
+    assert '"success": true' in response.text, "API response did not report success: {}".format(response.text)
 
 
 # Parse a "key=value::key2=value2" parameter string and return an iterator of (key, value) pairs.
