@@ -16,7 +16,7 @@ Handle either old Pylons-style global variables, or newer template parameters.
 {% block content_action %}
 
   {% if h.check_access('update_datarequest', {'id':datarequest_id }) %}
-    {% link_for _('Manage'), named_route='datarequest.update', id=datarequest_id, class_='btn btn-default', icon='wrench' %}
+    {% link_for _('Manage'), named_route='datarequest.update', id=datarequest_id, class_='btn btn-secondary', icon='wrench' %}
   {% endif %}
 
   {% if h.check_access('close_datarequest', {'id':datarequest_id }) and not datarequest.closed %}
