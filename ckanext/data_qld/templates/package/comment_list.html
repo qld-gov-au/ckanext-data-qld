@@ -1,5 +1,4 @@
-{% set type = 'asset' %}
-{% include "package/snippets/flag-comment_" ~ type ~ ".html" %}
+{% include "package/snippets/flag-comment_asset.html" %}
 
 {% set content_type = content_type or 'dataset' %}
 {% set thread = h.get_comment_thread(pkg_name, content_type) %}
@@ -11,7 +10,7 @@
 {%- endif -%}
 
 {% if notification_actions_enabled %}
-    {% include "package/snippets/follow-or-mute-comment_" ~ type ~ ".html" %}
+    {% include "package/snippets/follow-or-mute-comment_asset.html" %}
     {% set following_content_item, comments_following, comments_muted = h.user_comment_follow_mute_status(userobj.id, thread.id) %}
 {% endif %}
 
@@ -80,16 +79,16 @@
                             <span class="comment-flagged {% if not comment.flagged %}hidden{% endif %}" title="Comment has been flagged as inappropriate">
                                 <i class="fa fa-flag"></i> Reported
                             </span>
-                            {% if userobj and comment.flagged != True %}
-                                <a class="btn btn-primary btn-xs flag-comment" href="/comment/{{ comment.id }}/flag" title="Flag comment as inappropriate" data-module="flag-comment" data-module-content="This comment has been flagged as inappropriate and will be reviewed by an administrator." data-module-comment_id="{{ comment.id }}">
-                                    <i class="fa fa-flag"></i> Report
-                                </a>
-                            {% elif comment.flagged == True %}
+                            {% if comment.flagged == True %}
                                 {% if user_can_manage %}
-                                    <a class="btn btn-primary btn-xs unflag-comment" href="/{{ content_type }}/{{ pkg_id }}/comments/{{ comment.id }}/unflag" title="Un-flag comment as inappropriate">
+                                    <a class="btn btn-xs unflag-comment" href="/{{ content_type }}/{{ pkg_id }}/comments/{{ comment.id }}/unflag" title="Un-flag comment as inappropriate">
                                         Un-flag
                                     </a>
                                 {% endif %}
+                            {% elif userobj %}
+                                <a class="btn btn-danger btn-xs flag-comment" href="/comment/{{ comment.id }}/flag" title="Flag comment as inappropriate" data-module="flag-comment" data-module-content="This comment has been flagged as inappropriate and will be reviewed by an administrator." data-module-comment_id="{{ comment.id }}">
+                                    <i class="fa fa-flag"></i> Report
+                                </a>
                             {% endif %}
                         </div>
                         {% if notification_actions_enabled and h.threaded_comments_enabled() == true and depth < 1 %}
