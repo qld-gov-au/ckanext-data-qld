@@ -20,15 +20,6 @@ dataset-deletion-js:
     preload:
       - vendor/jquery
 
-flag-comment-js:
-  contents:
-    - flag-comment.js
-  filters: rjsmin
-  output: data_qld_theme/%(version)s_flag-comment.js
-  extra:
-    preload:
-      - base/main
-
 main-css:
   contents:
     - main.css

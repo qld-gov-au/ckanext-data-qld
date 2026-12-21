@@ -103,7 +103,6 @@ class DataQldPlugin(CKANHarvester):
             'portal_application': helpers.portal_application,
             'comment_notification_recipients_enabled':
                 helpers.get_comment_notification_recipients_enabled,
-            'unreplied_comments_x_days': helpers.unreplied_comments_x_days,
             'is_reporting_enabled': helpers.is_reporting_enabled,
             'members_sorted': helpers.members_sorted,
             'get_deletion_reason_template': helpers.get_deletion_reason_template,

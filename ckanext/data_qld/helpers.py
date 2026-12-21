@@ -291,23 +291,6 @@ def set_background_image_class():
     return background_class
 
 
-def unreplied_comments_x_days(thread_url):
-    """A helper function for Data.Qld Engagement Reporting
-    to highlight un-replied comments after x number of days.
-    (Number of days is a constant in the reporting plugin)
-    """
-    comment_ids = []
-
-    if is_reporting_enabled():
-        unreplied_comments = get_action(
-            'comments_no_replies_after_x_days'
-        )({}, {'thread_url': thread_url})
-
-        comment_ids = [comment[1] for comment in unreplied_comments]
-
-    return comment_ids
-
-
 def get_display_name(user):
     if not isinstance(user, model.User):
         user_name = text_type(user)
